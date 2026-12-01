@@ -14,7 +14,7 @@ export const chapters = [
     title: 'Record several flips, then isolate each one',
     body: 'We started by cooking real jeon and flipping them repeatedly. Making a fresh one each time was hard to sustain, so we made practice jeon with flour batter and a few chives. We kept the pan and the amount of batter the same and recorded a series of flips in a single session.',
     extra: 'With JeonsterLab, we collected the watch recordings on iPhone and transferred them to Mac. On a graph, we marked the start and end of each wrist snap and labeled the movement. We agreed on labeling criteria and checked unusual segments so we could assess two things: how many real flips the model caught (recall), and how often a detected flip was genuine (precision).',
-    link: ['See how we edited recordings in JeonsterLab', 'projects/jeonster-lab/index.html'],
+    link: ['See how we edited recordings in JeonsterLab', 'projects/jeonster-lab/'],
   },
   {
     title: 'Test the trained model on a watch',
@@ -25,7 +25,7 @@ export const chapters = [
     title: 'A competition to capture more ways to flip',
     body: 'Our team’s flips only captured a handful of ways to move a wrist. To record a wider range, we held a jeon-flipping competition. The audience needed to see the flip count and how much time was left.',
     extra: 'We built JeonsterCounter so the host could adjust the timer and count on a Mac while the audience watched the scoreboard. We used the competition recordings to train the model and finished Jeonster, which reads wrist movements and gives feedback for the next attempt.',
-    link: ['Explore the competition scoreboard', 'projects/jeonster-counter/index.html'],
+    link: ['Explore the competition scoreboard', 'projects/jeonster-counter/'],
   },
 ];
 

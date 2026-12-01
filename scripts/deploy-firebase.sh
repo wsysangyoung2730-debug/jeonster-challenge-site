@@ -47,7 +47,19 @@ for lang in '' 'en/'; do
   done
 done
 for route in "${paths[@]}"; do
-  curl --fail --silent --show-error --location --retry 3 "$origin/$route" -o "$work/page.html"
+  page_url="$origin/$route"
+  redirect="$(curl --fail --silent --show-error --retry 3 -o /dev/null \
+    -w '%{http_code} %{redirect_url}' "${page_url}index.html")"
+  if [[ "$redirect" != "301 $page_url" ]]; then
+    echo "이전 주소의 이동 경로를 확인하세요: ${page_url}index.html ($redirect)" >&2
+    exit 1
+  fi
+  status="$(curl --fail --silent --show-error --retry 3 -D "$work/headers" \
+    -w '%{http_code}' "$page_url" -o "$work/page.html")"
+  if [[ "$status" != 200 ]] || ! grep -Eiq '^cache-control:.*no-cache' "$work/headers"; then
+    echo "공개 페이지의 응답 또는 캐시 설정을 확인하세요: $page_url" >&2
+    exit 1
+  fi
   if ! cmp -s "dist/${route}index.html" "$work/page.html"; then
     echo "배포 응답이 이번 빌드와 일치하지 않습니다: $origin/$route" >&2
     exit 1
