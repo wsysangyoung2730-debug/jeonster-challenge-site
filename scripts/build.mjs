@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile, cp, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { privacyPolicies, renderPrivacyPolicy } from '../src/privacy.mjs';
@@ -11,10 +12,12 @@ const out = join(root, 'dist');
 const origin = 'https://jeonster-challenge-site.web.app/';
 const locales = { ko: korean, en: english };
 const languageNames = { ko: '한국어', en: 'English' };
-const movieURL = process.env.JEONSTER_FILM_URL?.trim();
-if (movieURL && new URL(movieURL).protocol !== 'https:') {
-  throw Error('영상에는 HTTPS 주소를 사용하세요.');
-}
+const stylesheet = await readFile(join(root, 'src/style.css'));
+const styleVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
+const videos = [
+  { key: 'motion', id: 'lEPwbftickw', poster: 'video-core-motion.webp', duration: '5:51' },
+  { key: 'development', id: 'H574GnRuimI', poster: 'video-development.webp', duration: '4:22' }
+];
 
 const galleryFiles = {
   jeonster: ['jeonster-start.webp', 'jeonster-baseline.webp', 'jeonster-feedback.webp'],
@@ -61,6 +64,7 @@ function nav(ctx) {
         <a href="${localeRoot}index.html#projects">${copy.projects}</a>
         <a href="${localeRoot}index.html#story">${copy.story}</a>
         <a href="${localeRoot}index.html#team">${copy.team}</a>
+        <a href="${localeRoot}index.html#videos">${copy.videos.heading}</a>
       </nav>
       <div class="languages" role="group" aria-label="${copy.language}">${languageLinks}</div>
     </div></header>`;
@@ -87,7 +91,7 @@ function page(ctx, title, summary, body) {
   <meta property="og:title" content="${escapeAttribute(title)}">
   <meta property="og:description" content="${escapeAttribute(summary)}">
   ${alternate}
-  <link rel="icon" href="${siteRoot}assets/favicon.png"><link rel="stylesheet" href="${siteRoot}style.css">
+  <link rel="icon" href="${siteRoot}assets/favicon.png"><link rel="stylesheet" href="${siteRoot}style.css?v=${styleVersion}">
 </head><body>
   ${nav(ctx)}<main id="content">${body}</main>${footer(ctx)}
   <script>
@@ -107,6 +111,30 @@ function projectCard(ctx, pr) {
     <div class="card-copy"><span class="platform">${pr.device}</span><h3>${pr.name}</h3>
       <p>${pr.summary}</p><span class="link-label">${ctx.copy.view} ${more}</span>
     </div></a>`;
+}
+
+function videoSection(ctx) {
+  const copy = ctx.copy.videos;
+  const cards = videos.map(({ key, id, poster, duration }) => {
+    const [title, caption] = copy.films[key];
+    return `<article class="video-card"><div class="video-frame">
+      <a class="video-poster" href="https://www.youtube.com/watch?v=${id}" data-video-id="${id}"
+         aria-label="${escapeAttribute(copy.play(title))}" aria-haspopup="dialog" aria-controls="video-dialog">
+        ${image(ctx, poster, '')}<span class="video-play" aria-hidden="true"></span>
+      </a></div>
+      <h3>${title}</h3><p>${caption} <span class="video-duration">(${duration})</span></p>
+    </article>`;
+  }).join('');
+  return `<section class="videos wrap" id="videos" aria-labelledby="videos-title">
+    <h2 id="videos-title">${copy.heading}</h2><div class="video-grid">${cards}</div>
+    <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
+      <div class="video-dialog-bar"><h2 id="video-dialog-title"></h2><form method="dialog">
+        <button class="video-close" type="submit" aria-label="${copy.close}" autofocus>×</button>
+      </form></div>
+      <div class="video-player"></div><a class="video-external" target="_blank" rel="noopener">${copy.external}</a>
+    </dialog>
+  </section>
+  <script defer src="${ctx.siteRoot}videos.js"></script>`;
 }
 
 function home(ctx) {
@@ -137,13 +165,12 @@ function home(ctx) {
     </div><figure>${image(ctx, 'flip-practice.webp', copy.practiceAlt)}<figcaption>${copy.practiceCaption}</figcaption></figure></div>
     <div class="journal"><div><p class="eyebrow">FIELD NOTES</p><h2>${copy.journal}</h2></div>
       <div class="chapters">${chapterList}</div></div>
-    ${movieURL ? `<div class="film"><div><p class="eyebrow">FILM</p><h2>${copy.film}</h2></div>
-      <a class="button" href="${escapeAttribute(movieURL)}">${copy.play}</a></div>` : ''}
   </section>
   <section class="team-band" id="team"><div class="wrap">
     <div class="section-head"><div><p class="eyebrow">THE TEAM</p><h2>${copy.teamHeading}</h2></div></div>
     <ul class="team">${team}</ul></div>
-  </section>`;
+  </section>
+  ${videoSection(ctx)}`;
 }
 
 function detail(ctx, pr) {
@@ -178,7 +205,8 @@ const policyStyles = await readFile(join(root, 'src/privacy.css'), 'utf8');
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
-await cp(join(root, 'src/style.css'), join(out, 'style.css'));
+await writeFile(join(out, 'style.css'), stylesheet);
+await cp(join(root, 'src/videos.js'), join(out, 'videos.js'));
 
 for (const lang of Object.keys(locales)) {
   const ctx = context(lang, 'index.html');

@@ -61,12 +61,136 @@ html:lang(en) .hero h1 { font-family: Georgia, serif; font-weight: 700; }
   .nav nav { gap: .85rem; }
   .languages a { padding-inline: .5rem; }
 }
-@media (max-width: 520px) {
-  .nav { display: grid; grid-template-columns: 1fr auto; padding-block: .55rem .25rem; gap: .2rem .5rem; }
+@media (max-width: 44rem) {
+  .nav { height: auto; min-height: 62px; display: grid; grid-template-columns: 1fr auto; padding-block: .55rem .25rem; gap: .2rem .5rem; }
   .nav .brand { grid-area: 1 / 1; justify-self: start; }
   .languages { grid-area: 1 / 2; }
-  .nav nav { grid-area: 2 / 1 / 3 / -1; margin: 0; gap: 1.4rem; }
+  .nav nav { grid-area: 2 / 1 / 3 / -1; margin: 0; gap: clamp(.65rem, 4vw, 1.4rem); flex-wrap: wrap; }
   .nav nav a { display: inline-flex; align-items: center; min-height: 40px; }
+}
+@media (max-width: 520px) {
   .actions { flex-wrap: wrap; gap: .7rem 1rem; }
   .detail-hero h1 { overflow-wrap: anywhere; }
 }
+
+.videos {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.videos > h2 {
+  margin-bottom: clamp(1.75rem, 4vw, 3.75rem);
+  text-align: center;
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.1vw, 2rem);
+}
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.video-poster, .video-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+}
+.video-poster {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+.video-poster img { object-fit: cover; }
+.video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  width: clamp(3rem, 4.6vw, 4.25rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(28 23 19 / 88%);
+  color: white;
+  pointer-events: none;
+}
+.video-play::after {
+  content: '';
+  width: 0;
+  height: 0;
+  margin-left: .2rem;
+  border-block: .45rem solid transparent;
+  border-left: .75rem solid currentColor;
+}
+.video-poster:is(:hover, :focus-visible) .video-play { background: var(--orange); }
+.video-card h3 {
+  margin-top: .95rem;
+  font-size: clamp(1.2rem, 1.85vw, 1.65rem);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+.video-card p { margin-top: .35rem; color: var(--muted); }
+.video-external {
+  display: inline-block;
+  padding-block: .4rem;
+  color: var(--muted);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.video-external:hover { color: var(--orange); }
+@media (max-width: 40rem) {
+  .video-grid { grid-template-columns: 1fr; row-gap: 2rem; }
+}
+
+.video-dialog {
+  width: min(62rem, calc(100% - 1.5rem));
+  width: min(62rem, calc(100% - 1.5rem), calc(177.78dvh - 13.5rem));
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: .6rem clamp(.75rem, 2vw, 1.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #49433c;
+  border-radius: 12px;
+  background: #211e1a;
+  color: #fff9ee;
+}
+.video-dialog::backdrop { background: rgb(14 12 10 / 84%); }
+.video-dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .4rem;
+}
+.video-dialog-bar h2 {
+  font-size: clamp(1rem, 2.1vw, 1.4rem);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+.video-dialog-bar form { margin: 0; }
+.video-close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 400 1.85rem/1 sans-serif;
+  cursor: pointer;
+}
+.video-close:hover { background: #3d3832; }
+.video-dialog :is(button, a):focus-visible { outline: 2px solid #ffbc8d; outline-offset: 1px; }
+.video-player { position: relative; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; background: #000; }
+.video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; }
+.video-dialog .video-external { margin-top: .2rem; color: #e8d8c8; }
+.video-dialog .video-external:hover { color: #ffbc8d; }

@@ -13,7 +13,7 @@ Node.js 18 이상에서 `npm run build`를 실행하면 `dist/`에 정적 페이
 - `src/privacy.mjs`에서 앱별·언어별 개인정보처리방침, 시행일과 문의처를 관리합니다. 문서 전용 스타일은 `src/privacy.css`에 있습니다.
 - `scripts/build.mjs`는 홈과 프로젝트 상세, 개인정보처리방침의 언어별 HTML을 생성합니다. 소개 페이지의 스타일은 `src/style.css`에 있습니다.
 
-공개된 개발 기록 영상의 HTTPS 주소를 환경 변수 `JEONSTER_FILM_URL`에 지정하고 빌드하면 홈 개발기에 영상 링크가 표시됩니다. WatchMotion Editor의 사용법은 [제품 사이트](https://watch-motion-editor-site.vercel.app/ko)에서 안내합니다.
+홈의 `#videos`에는 Core Motion 영상과 전스터 개발 과정 영상이 있습니다. 영상 ID와 썸네일은 `scripts/build.mjs`에서, 한·영 제목과 설명은 `src/site-copy.mjs`에서 수정합니다. 썸네일을 선택하면 YouTube 플레이어를 불러옵니다. WatchMotion Editor의 사용법은 [제품 사이트](https://watch-motion-editor-site.vercel.app/ko)에서 안내합니다.
 
 [Git 작업 규칙](CONTRIBUTING.md)
 
