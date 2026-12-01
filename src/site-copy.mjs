@@ -25,8 +25,14 @@ export const siteCopy = {
     practiceAlt: '워치를 찬 손으로 프라이팬을 들어 연습용 전을 뒤집는 장면',
     practiceCaption: '개발 기록 영상 중 · 전 뒤집기 데이터 수집',
     journal: '전스터 개발기',
-    film: '영상으로 보는 전스터',
-    play: '개발 기록 영상 보기',
+    videos: {
+      heading: '영상', close: '영상 닫기', external: 'YouTube에서 보기',
+      play: title => `${title} 재생`,
+      films: {
+        motion: ['Core Motion | 언뷰티풀너드', 'Apple Watch의 모션 센서가 무엇을 측정하는지, 앱을 설계할 때 어떤 점을 고려했는지 소개합니다.'],
+        development: ['전스터 개발 과정', '뒤집개 없이 전을 뒤집는 연습을 돕기까지, 전스터 팀의 개발 과정을 담았습니다.']
+      }
+    },
     teamHeading: '전스터를 만든 사람들',
     allProjects: '모든 프로젝트',
     policy: '개인정보처리방침',
@@ -73,8 +79,14 @@ export const siteCopy = {
     practiceAlt: 'A person wearing an Apple Watch lifts the frying pan to flip a practice pancake',
     practiceCaption: 'From our project film · Recording flips for the training dataset',
     journal: 'The Jeonster build journal',
-    film: 'The Jeonster film',
-    play: 'Watch the project film',
+    videos: {
+      heading: 'Videos', close: 'Close video', external: 'Watch on YouTube',
+      play: title => `Play ${title}`,
+      films: {
+        motion: ['Core Motion | Unbeautiful Nerd', 'See what the motion sensors on Apple Watch measure and how those readings shaped the app’s design.'],
+        development: ['The making of Jeonster', 'Follow the team as they build an app to help people practice flipping a jeon without a spatula.']
+      }
+    },
     teamHeading: 'Meet the Jeonster team',
     allProjects: 'All projects',
     policy: 'Privacy Policy',
