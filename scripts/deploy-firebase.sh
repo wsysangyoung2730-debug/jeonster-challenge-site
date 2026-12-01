@@ -36,11 +36,15 @@ fi
 # firebase.json builds dist immediately before the Hosting upload.
 "${cli[@]}" deploy --only hosting --project "$project" --non-interactive
 origin="https://${project}.web.app"
-for route in '' 'projects/jeonster/' 'projects/jeonster-lab/' 'projects/jeonster-counter/'; do
+routes=(
+  '' 'projects/jeonster/' 'projects/jeonster-lab/' 'projects/jeonster-counter/'
+  'projects/jeonster/privacy/' 'projects/jeonster-counter/privacy/'
+)
+for route in "${routes[@]}"; do
   curl --fail --silent --show-error --location --retry 3 "$origin/$route" -o "$work/page.html"
   if ! cmp -s "dist/${route}index.html" "$work/page.html"; then
     echo "배포 응답이 이번 빌드와 일치하지 않습니다: $origin/$route" >&2
     exit 1
   fi
 done
-printf '\n공개 확인 완료 (4페이지): %s/\n' "$origin"
+printf '\n공개 확인 완료 (%d페이지): %s/\n' "${#routes[@]}" "$origin"
