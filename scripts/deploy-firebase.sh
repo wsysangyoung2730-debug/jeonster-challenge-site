@@ -36,24 +36,19 @@ fi
 # firebase.json builds dist immediately before the Hosting upload.
 "${cli[@]}" deploy --only hosting --project "$project" --non-interactive
 origin="https://${project}.web.app"
-routes=(
-  '' 'projects/jeonster/' 'projects/jeonster-lab/' 'projects/jeonster-counter/'
-  'projects/jeonster/privacy/' 'projects/jeonster-counter/privacy/'
-)
-paths=()
-for lang in '' 'en/'; do
-  for route in "${routes[@]}"; do
-    paths+=("${lang}${route}")
-  done
-done
-for route in "${paths[@]}"; do
-  page_url="$origin/$route"
+check_redirect() {
+  local from="$1" to="$2" redirect
   redirect="$(curl --fail --silent --show-error --retry 3 -o /dev/null \
-    -w '%{http_code} %{redirect_url}' "${page_url}index.html")"
-  if [[ "$redirect" != "301 $page_url" ]]; then
-    echo "이전 주소의 이동 경로를 확인하세요: ${page_url}index.html ($redirect)" >&2
+    -w '%{http_code} %{redirect_url}' "$from")"
+  if [[ "$redirect" != "301 $to" ]]; then
+    echo "이전 주소의 이동 경로를 확인하세요: $from ($redirect)" >&2
     exit 1
   fi
+}
+
+check_page() {
+  local route="$1" page_url="$origin/$1" status
+  check_redirect "${page_url}index.html" "$page_url"
   status="$(curl --fail --silent --show-error --retry 3 -D "$work/headers" \
     -w '%{http_code}' "$page_url" -o "$work/page.html")"
   if [[ "$status" != 200 ]] || ! grep -Eiq '^cache-control:.*no-cache' "$work/headers"; then
@@ -64,5 +59,25 @@ for route in "${paths[@]}"; do
     echo "배포 응답이 이번 빌드와 일치하지 않습니다: $origin/$route" >&2
     exit 1
   fi
+}
+
+routes=('' 'projects/jeonster/' 'projects/jeonster-lab/' 'projects/jeonster-counter/')
+languages=('' 'en/')
+for lang in "${languages[@]}"; do
+  for route in "${routes[@]}"; do
+    check_page "${lang}${route}"
+    case "$route" in
+      projects/jeonster/|projects/jeonster-counter/)
+        page_url="$origin/${lang}${route}"
+        if ! grep -Fq 'id="privacy"' "$work/page.html"; then
+          echo "앱 소개의 개인정보처리방침을 확인하세요: ${page_url}#privacy" >&2
+          exit 1
+        fi
+        for alias in privacy privacy/ privacy/index.html; do
+          check_redirect "${page_url}${alias}" "${page_url}#privacy"
+        done
+        ;;
+    esac
+  done
 done
-printf '\n공개 확인 완료 (%d페이지): %s/\n' "${#paths[@]}" "$origin"
+printf '\n공개 확인 완료 (%d페이지): %s/\n' "$((${#languages[@]} * ${#routes[@]}))" "$origin"
