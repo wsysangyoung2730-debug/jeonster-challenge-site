@@ -30,7 +30,7 @@ exists="$(node -e '
   console.log(response.result.some(project => project.projectId === process.argv[2]) ? "yes" : "no");
 ' "$work/projects.json" "$project")"
 if [[ "$exists" == no ]]; then
-  "${cli[@]}" projects:create "$project" --display-name "Jeonster C3 Challenge" --non-interactive
+  "${cli[@]}" projects:create "$project" --display-name "Jeonster" --non-interactive
 fi
 
 # firebase.json builds dist immediately before the Hosting upload.
@@ -40,11 +40,17 @@ routes=(
   '' 'projects/jeonster/' 'projects/jeonster-lab/' 'projects/jeonster-counter/'
   'projects/jeonster/privacy/' 'projects/jeonster-counter/privacy/'
 )
-for route in "${routes[@]}"; do
+paths=()
+for lang in '' 'en/'; do
+  for route in "${routes[@]}"; do
+    paths+=("${lang}${route}")
+  done
+done
+for route in "${paths[@]}"; do
   curl --fail --silent --show-error --location --retry 3 "$origin/$route" -o "$work/page.html"
   if ! cmp -s "dist/${route}index.html" "$work/page.html"; then
     echo "배포 응답이 이번 빌드와 일치하지 않습니다: $origin/$route" >&2
     exit 1
   fi
 done
-printf '\n공개 확인 완료 (%d페이지): %s/\n' "${#routes[@]}" "$origin"
+printf '\n공개 확인 완료 (%d페이지): %s/\n' "${#paths[@]}" "$origin"
