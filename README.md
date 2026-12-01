@@ -1,34 +1,35 @@
-# Jeonster Challenge Site
+# 전스터 프로젝트
 
-Apple Developer Academy @ POSTECH의 C3에서 전 뒤집기를 주제로 만든 Jeonster, JeonsterLab, JeonsterCounter와 여섯 팀원의 개발 과정을 소개합니다. Lab의 데이터 수집·편집 도구와 Motion Detector 실험을 구분합니다.
+Apple Watch에서 전을 뒤집는 손목 움직임을 읽는 Jeonster, 데이터를 수집하고 편집하는 JeonsterLab, 현장에서 대회를 진행하는 JeonsterCounter를 소개합니다. 홈에서 전 뒤집기 실험과 팀원들의 개발 기록을 살펴볼 수 있습니다.
 
 ## 실행하기
 
-Node.js 18 이상에서 `npm run build`를 실행하면 홈, 프로젝트 상세 3장, 앱별 개인정보처리방침 2장이 `dist/`에 생성됩니다. `npm run preview`로 http://localhost:4173 에서 확인하거나 `dist/index.html`을 직접 열 수 있습니다. 패키지 설치는 필요하지 않습니다.
+Node.js 18 이상에서 `npm run build`를 실행하면 `dist/`에 정적 페이지가 생성됩니다. `npm run preview`를 실행한 뒤 http://localhost:4173 에서 확인할 수 있습니다. 한국어는 `/`, 영어는 `/en/`에서 시작합니다. 상단의 언어 선택으로 현재 페이지의 다른 언어 버전을 열 수 있습니다.
 
-## 콘텐츠
+## 콘텐츠 관리
 
-- `src/privacy.mjs` — 앱별 개인정보처리방침 및 문의처
-- `src/content.mjs` — 개발 기록과 프로젝트 소개
-- `scripts/build.mjs` — 페이지 구성, 팀 소개, 프로젝트 갤러리
-- `src/style.css` — 반응형 레이아웃과 전스터 타이포그래피
-- `assets/` — 프로젝트 에셋, 편집기와 카운터 화면, 팀 미모지, 개발 과정 사진, 메인 일러스트
+- `src/content.mjs`와 `src/content.en.mjs`에서 각 언어의 개발 기록과 프로젝트 소개를 수정합니다.
+- `src/site-copy.mjs`에서 메뉴, 팀원 소개와 화면 설명을 수정합니다.
+- `src/privacy.mjs`에서 앱별·언어별 개인정보처리방침, 시행일과 문의처를 관리합니다. 문서 전용 스타일은 `src/privacy.css`에 있습니다.
+- `scripts/build.mjs`는 홈과 프로젝트 상세, 개인정보처리방침의 언어별 HTML을 생성합니다. 소개 페이지의 스타일은 `src/style.css`에 있습니다.
 
-공개된 C3 영상 주소를 빌드 환경 변수 `JEONSTER_FILM_URL`에 지정하면 홈 개발기 아래에 영상 링크가 나타납니다. 설정하지 않으면 해당 링크를 표시하지 않습니다. WatchMotion Editor의 사용 안내는 [기존 제품 사이트](https://watch-motion-editor-site.vercel.app/ko)에서 제공합니다.
+공개된 개발 기록 영상의 HTTPS 주소를 환경 변수 `JEONSTER_FILM_URL`에 지정하고 빌드하면 홈 개발기에 영상 링크가 표시됩니다. WatchMotion Editor의 사용법은 [제품 사이트](https://watch-motion-editor-site.vercel.app/ko)에서 안내합니다.
 
 [Git 작업 규칙](CONTRIBUTING.md)
 
-## Firebase Hosting에 공개하기
+## Firebase Hosting에 배포하기
 
-출시 브랜치 `main`에서 Node.js 22 이상과 npm으로 다음 명령을 실행합니다.
+출시 브랜치 `main`에서 Node.js 22 이상과 npm으로 실행합니다.
 
 ```sh
 bash scripts/deploy-firebase.sh
 ```
 
-스크립트는 로그인한 Firebase 계정에서 `.firebaserc`의 전스터 프로젝트를 확인하고, 없으면 생성한 뒤 Hosting에 배포합니다. 배포 전에 사이트를 다시 빌드하며, 공개 주소에서 여섯 페이지가 같은 빌드를 반환하는지 검사합니다. Firebase 로그인 세션이 만료된 경우에만 CLI 인증이 필요합니다. 원본 영상은 배포 디렉터리에 포함되지 않습니다.
+스크립트는 로그인한 Firebase 계정으로 `.firebaserc`에 지정된 프로젝트를 확인하고, 사이트를 빌드해 Hosting에 배포합니다. 배포 직후 한국어와 영어 각 6페이지의 공개 응답을 빌드 파일과 대조합니다.
 
-## App Store Connect 개인정보 처리방침 URL
+## App Store Connect 개인정보처리방침 주소
 
-- Jeonster — https://jeonster-challenge-site.web.app/projects/jeonster/privacy/
-- JeonsterCounter — https://jeonster-challenge-site.web.app/projects/jeonster-counter/privacy/
+| 앱 | 한국어 | English |
+| --- | --- | --- |
+| Jeonster | [개인정보처리방침](https://jeonster-challenge-site.web.app/projects/jeonster/privacy/) | [Privacy Policy](https://jeonster-challenge-site.web.app/en/projects/jeonster/privacy/) |
+| JeonsterCounter | [개인정보처리방침](https://jeonster-challenge-site.web.app/projects/jeonster-counter/privacy/) | [Privacy Policy](https://jeonster-challenge-site.web.app/en/projects/jeonster-counter/privacy/) |
