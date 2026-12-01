@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { privacyPolicies, renderPrivacyPolicy } from '../src/privacy.mjs';
 import { chapters, projects } from '../src/content.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = join(root, 'dist');
@@ -37,7 +38,10 @@ const galleries = {
 };
 function detail(pr){
  const p='../../', next = projects.find(v=>v.slug===pr.next);
- return `<div class="wrap detail ${pr.slug}"><a class="back" href="${p}index.html#projects">모든 프로젝트</a><div class="detail-hero"><div><p class="eyebrow">${pr.device}</p><h1>${pr.name}</h1><h2>${pr.kind}</h2><p class="lead">${pr.intro}</p>${pr.external?`<a class="button" href="${pr.external[1]}">${pr.external[0]}</a>`:''}</div><figure class="product-art">${img(p,pr.cover,pr.alt,true)}</figure></div><section class="detail-body"><div><p class="eyebrow">HOW IT WORKS</p><h2>사용 과정</h2></div><div class="steps">${pr.sections.map(([title,copy])=>`<div><h3>${title}</h3><p>${copy}</p></div>`).join('')}</div></section><section class="gallery"><p class="eyebrow">SCREENS</p><h2>${pr.slug==='jeonster'?'연습 화면 디자인':'실제 앱 화면'}</h2><div class="gallery-grid">${galleries[pr.slug].map(([file,caption])=>`<figure>${img(p,file,caption)}<figcaption>${caption}</figcaption></figure>`).join('')}</div></section><a class="next" href="../${pr.next}/index.html"><span>${pr.nextText}</span><strong>${next.name}</strong></a></div>`;
+ const privacyLink = privacyPolicies[pr.slug]
+   ? `<a class="simple" href="privacy/index.html" aria-label="${pr.name} 개인정보처리방침">개인정보처리방침</a>`
+   : '';
+ return `<div class="wrap detail ${pr.slug}"><a class="back" href="${p}index.html#projects">모든 프로젝트</a><div class="detail-hero"><div><p class="eyebrow">${pr.device}</p><h1>${pr.name}</h1><h2>${pr.kind}</h2><p class="lead">${pr.intro}</p>${privacyLink}${pr.external?`<a class="button" href="${pr.external[1]}">${pr.external[0]}</a>`:''}</div><figure class="product-art">${img(p,pr.cover,pr.alt,true)}</figure></div><section class="detail-body"><div><p class="eyebrow">HOW IT WORKS</p><h2>사용 과정</h2></div><div class="steps">${pr.sections.map(([title,copy])=>`<div><h3>${title}</h3><p>${copy}</p></div>`).join('')}</div></section><section class="gallery"><p class="eyebrow">SCREENS</p><h2>${pr.slug==='jeonster'?'연습 화면 디자인':'실제 앱 화면'}</h2><div class="gallery-grid">${galleries[pr.slug].map(([file,caption])=>`<figure>${img(p,file,caption)}<figcaption>${caption}</figcaption></figure>`).join('')}</div></section><a class="next" href="../${pr.next}/index.html"><span>${pr.nextText}</span><strong>${next.name}</strong></a></div>`;
 }
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
@@ -48,4 +52,11 @@ for(const pr of projects){
  const dir=join(out,'projects',pr.slug);
  await mkdir(dir,{recursive:true});
  await writeFile(join(dir,'index.html'),page(pr.name+' · 전스터',pr.summary,'../../',detail(pr)));
+}
+
+for (const [slug, policy] of Object.entries(privacyPolicies)) {
+  const directory = join(out, 'projects', slug, 'privacy');
+  await mkdir(directory, { recursive: true });
+  const html = page(`${policy.name} 개인정보처리방침`, policy.summary, '../../../', renderPrivacyPolicy(slug));
+  await writeFile(join(directory, 'index.html'), html);
 }

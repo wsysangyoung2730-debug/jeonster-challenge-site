@@ -29,3 +29,14 @@ h2{font-size:clamp(2rem,3.6vw,3.45rem);font-weight:850;line-height:1.2}.cards{di
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-card{transition:none}.project-card:hover{transform:none}}
 .brand .logo{width:98px;height:38px;object-fit:contain}.team summary{list-style:none;cursor:pointer}.team summary::-webkit-details-marker{display:none}.team summary strong{display:block;font:700 1.55rem/1.2 Georgia,serif;letter-spacing:-.05em}.team summary small{display:block;font-size:.84rem;color:#efc399;margin:5px 0}.team details[open] p{border-top:1px solid #716953;padding-top:10px}.team summary:hover strong{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:640px){.brand .logo{width:78px;height:32px}}
+
+.privacy{max-width:780px;padding-block:32px 72px}
+.privacy .policy-heading{margin:36px 0 18px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+.policy-heading h1{font-size:clamp(1.8rem,5vw,3.25rem);margin:9px 0 12px;line-height:1.18}
+.policy-heading time{font-variant-numeric:tabular-nums}
+.policy-summary{padding:1rem 1.2rem;border-left:3px solid var(--orange);background:#f5ecdd;font-size:1.08rem}
+.privacy section{margin-top:2.3rem}
+.privacy section h2{font-size:1.4rem;line-height:1.45}
+.privacy section p{margin-top:.65rem;line-height:1.85}
+.policy-contact{border-top:1px solid var(--line);padding-top:1.5rem}
+.policy-contact a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
