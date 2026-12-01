@@ -1,0 +1,85 @@
+export const chapters = [
+  {
+    title: 'Why flip a Korean pancake?',
+    body: 'We wanted to see what we could build by reading wrist movements with Core Motion. We talked about skipping stones, DJing with gestures, and building a gesture-controlled remote. Then we landed on something we all wanted to try: flipping a jeon, a Korean pancake, without a spatula.',
+    extra: 'Core Motion lets apps read motion and environmental data from sensors on iPhone, iPad, Apple Watch, and Apple Vision Pro. It can report acceleration and rotation rate, as well as step count, magnetic field, or air pressure on devices that support them. We focused on acceleration and rotation at the wrist.',
+    link: ['Apple’s Core Motion documentation', 'https://developer.apple.com/documentation/coremotion'],
+  },
+  {
+    title: 'How do you read a wrist movement?',
+    body: 'What changes in the sensor readings when someone wearing a watch picks up a pan? We connected Apple Watch to iPhone and used CMMotionManager to read acceleration, rotation rate, and orientation. We also explored background sessions on the watch so it could keep measuring throughout a flip.',
+    extra: 'We named the app Jeonster because we wanted to help people master the jeon flip. Before we could train a model to give feedback, we needed to know what a single flip looked like in the data.',
+  },
+  {
+    title: 'Record several flips, then isolate each one',
+    body: 'We started by cooking real jeon and flipping them repeatedly. Making a fresh one each time was hard to sustain, so we made practice jeon with flour batter and a few chives. We kept the pan and the amount of batter the same and recorded a series of flips in a single session.',
+    extra: 'With JeonsterLab, we collected the watch recordings on iPhone and transferred them to Mac. On a graph, we marked the start and end of each wrist snap and labeled the movement. We agreed on labeling criteria and checked unusual segments so we could assess two things: how many real flips the model caught (recall), and how often a detected flip was genuine (precision).',
+    link: ['See how we edited recordings in JeonsterLab', 'projects/jeonster-lab/index.html'],
+  },
+  {
+    title: 'Test the trained model on a watch',
+    body: 'After training the model, we built JeonsterLab Motion Detector to answer two questions. Would the model run on an actual Apple Watch? Could we read changes in Core Motion data in real time as someone moved their wrist?',
+    extra: 'Alongside these tests, we turned our designs into app screens. We worked through a practice session from the perspective of someone holding a pan, refining when they should set their starting position and what feedback they should see before trying again.',
+  },
+  {
+    title: 'A competition to capture more ways to flip',
+    body: 'Our team’s flips only captured a handful of ways to move a wrist. To record a wider range, we held a jeon-flipping competition. The audience needed to see the flip count and how much time was left.',
+    extra: 'We built JeonsterCounter so the host could adjust the timer and count on a Mac while the audience watched the scoreboard. We used the competition recordings to train the model and finished Jeonster, which reads wrist movements and gives feedback for the next attempt.',
+    link: ['Explore the competition scoreboard', 'projects/jeonster-counter/index.html'],
+  },
+];
+
+export const projects = [
+  {
+    slug: 'jeonster',
+    name: 'Jeonster',
+    kind: 'Jeon-flipping practice',
+    device: 'iPhone · Apple Watch',
+    summary: 'Get feedback on your wrist snap before you try the next flip.',
+    intro: 'Practice flipping a jeon with a pan in hand. Apple Watch reads your wrist movement, and iPhone shows how forcefully and quickly you moved and how far you tilted your wrist.',
+    cover: 'jeonster-app.webp',
+    alt: 'Jeonster’s jeon-flipping practice screen',
+    sections: [
+      ['Set your starting position', 'With your watch on, hold the pan and keep your wrist still for a moment. The app uses this position as a reference for the movements that follow.'],
+      ['Try a flip without a spatula', 'The watch sends motion readings to iPhone, where a Core ML model identifies flips in the continuous stream of data.'],
+      ['Choose one thing to change next time', 'Review the force, rotation, and tilt of your wrist, then try another flip. The feedback describes your wrist movement.'],
+    ],
+    next: 'jeonster-lab',
+    nextText: 'How did we create the data that taught the model to recognize a flip?',
+  },
+  {
+    slug: 'jeonster-lab',
+    name: 'JeonsterLab',
+    kind: 'Motion recording and editing',
+    device: 'Apple Watch · iPhone · Mac',
+    summary: 'Pick out a single flip from a wrist-motion recording and turn it into training data.',
+    intro: 'How do you pick out one flip from a recording of several in a row? We built JeonsterLab to collect and edit training data for Jeonster.',
+    cover: 'lab-editor.webp',
+    alt: 'WatchMotion Editor on Mac showing a selected segment of a motion recording',
+    sections: [
+      ['Record on Apple Watch and collect the recordings on iPhone', 'Capture several flips in one recording. Review the summary on iPhone, then send the recording to Mac for editing.'],
+      ['Isolate a single wrist snap on Mac', 'Use the graph to mark a new snap or adjust where an existing one begins and ends. We labeled the movements and exported them as CSV files to train the model.'],
+      ['Test the model with Motion Detector', 'We built JeonsterLab Motion Detector as a separate experimental app to check that the watch could read sensor changes in real time and run the trained model on the device.'],
+    ],
+    next: 'jeonster-counter',
+    nextText: 'Where did we find more people to record?',
+    external: ['Visit the WatchMotion Editor website', 'https://watch-motion-editor-site.vercel.app/'],
+  },
+  {
+    slug: 'jeonster-counter',
+    name: 'JeonsterCounter',
+    kind: 'Competition controls and scoreboard',
+    device: 'Mac',
+    summary: 'Show the crowd the flip count and the time left in a round.',
+    intro: 'At a jeon-flipping competition, the host counts flips while the audience watches the clock. We built JeonsterCounter so the host can run the event and show the crowd the score from a single Mac.',
+    cover: 'counter-scoreboard.webp',
+    alt: 'The JeonsterCounter competition scoreboard',
+    sections: [
+      ['Set up the teams and round', 'In the control window, the host sets the team names, round, and time limit, then opens a separate scoreboard window for the audience.'],
+      ['Count each flip', 'As the host updates the count and timer, the scoreboard shows the latest numbers in large type. The host can put it on the venue’s display so everyone can follow along.'],
+      ['Show the round result', 'When time runs out, the host selects the win or loss screen and sets off the fireworks effect. We used the motion recordings from the competition to train Jeonster’s model.'],
+    ],
+    next: 'jeonster',
+    nextText: 'Which app learned from the flips we recorded at the competition?',
+  },
+];

@@ -30,13 +30,43 @@ h2{font-size:clamp(2rem,3.6vw,3.45rem);font-weight:850;line-height:1.2}.cards{di
 .brand .logo{width:98px;height:38px;object-fit:contain}.team summary{list-style:none;cursor:pointer}.team summary::-webkit-details-marker{display:none}.team summary strong{display:block;font:700 1.55rem/1.2 Georgia,serif;letter-spacing:-.05em}.team summary small{display:block;font-size:.84rem;color:#efc399;margin:5px 0}.team details[open] p{border-top:1px solid #716953;padding-top:10px}.team summary:hover strong{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:640px){.brand .logo{width:78px;height:32px}}
 
-.privacy{max-width:780px;padding-block:32px 72px}
-.privacy .policy-heading{margin:36px 0 18px;padding:0 0 20px;border-bottom:1px solid var(--line)}
-.policy-heading h1{font-size:clamp(1.8rem,5vw,3.25rem);margin:9px 0 12px;line-height:1.18}
-.policy-heading time{font-variant-numeric:tabular-nums}
-.policy-summary{padding:1rem 1.2rem;border-left:3px solid var(--orange);background:#f5ecdd;font-size:1.08rem}
-.privacy section{margin-top:2.3rem}
-.privacy section h2{font-size:1.4rem;line-height:1.45}
-.privacy section p{margin-top:.65rem;line-height:1.85}
-.policy-contact{border-top:1px solid var(--line);padding-top:1.5rem}
-.policy-contact a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.nav { gap: clamp(1rem, 3vw, 2.6rem); }
+.nav nav { margin-inline-start: auto; }
+.languages {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.languages a {
+  display: inline-grid;
+  min-height: 32px;
+  padding-inline: .7rem;
+  border-radius: inherit;
+  place-items: center;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 650;
+  line-height: 1;
+}
+.languages a:hover { color: var(--ink); }
+.languages a[aria-current] { background: var(--ink); color: var(--cream); }
+html:lang(en) { word-break: normal; }
+html:lang(en) .hero h1 { font-family: Georgia, serif; font-weight: 700; }
+@media (max-width: 640px) {
+  .nav { height: auto; min-height: 62px; gap: .7rem; }
+  .nav nav { gap: .85rem; }
+  .languages a { padding-inline: .5rem; }
+}
+@media (max-width: 520px) {
+  .nav { display: grid; grid-template-columns: 1fr auto; padding-block: .55rem .25rem; gap: .2rem .5rem; }
+  .nav .brand { grid-area: 1 / 1; justify-self: start; }
+  .languages { grid-area: 1 / 2; }
+  .nav nav { grid-area: 2 / 1 / 3 / -1; margin: 0; gap: 1.4rem; }
+  .nav nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .actions { flex-wrap: wrap; gap: .7rem 1rem; }
+  .detail-hero h1 { overflow-wrap: anywhere; }
+}
