@@ -16,3 +16,13 @@ Node.js 18 이상에서 `npm run build`를 실행하면 홈과 프로젝트 상�
 공개된 C3 영상 주소를 빌드 환경 변수 `JEONSTER_FILM_URL`에 지정하면 홈 개발기 아래에 영상 링크가 나타납니다. 설정하지 않으면 해당 링크를 표시하지 않습니다. WatchMotion Editor의 사용 안내는 [기존 제품 사이트](https://watch-motion-editor-site.vercel.app/ko)에서 제공합니다.
 
 [Git 작업 규칙](CONTRIBUTING.md)
+
+## Firebase Hosting에 공개하기
+
+출시 브랜치 `main`에서 Node.js 22 이상과 npm으로 다음 명령을 실행합니다.
+
+```sh
+bash scripts/deploy-firebase.sh
+```
+
+스크립트는 로그인한 Firebase 계정에서 `.firebaserc`의 전스터 프로젝트를 확인하고, 없으면 생성한 뒤 Hosting에 배포합니다. 배포 전에 사이트를 다시 빌드하며, 공개 주소에서 네 페이지가 같은 빌드를 반환하는지 검사합니다. Firebase 로그인 세션이 만료된 경우에만 CLI 인증이 필요합니다. 원본 영상은 배포 디렉터리에 포함되지 않습니다.
