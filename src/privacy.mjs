@@ -91,18 +91,16 @@ const labels = {
   }
 };
 
-export function renderPrivacyArticle(slug, lang, standalone = false) {
+export function renderPrivacyArticle(slug, lang) {
   const { name, scope } = privacyPolicies[slug];
   const { summary, sections } = privacyPolicies[slug][lang];
   const l = labels[lang];
   const topics = [...sections, l.inquiry];
-  const titleTag = standalone ? 'h1' : 'h2';
-  const topicTag = standalone ? 'h2' : 'h3';
   const ownerName = lang === 'en' ? `Sangyoung Woo (${privacyContact.name})` : privacyContact.name;
   const toc = [...topics, ['contact', l.contact]]
     .map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('');
   const topicHeading = (id, title) =>
-    `<${topicTag} class="privacy-topic-title" id="${id}-title">${title}</${topicTag}>`;
+    `<h3 class="privacy-topic-title" id="${id}-title">${title}</h3>`;
   const paragraphs = topics.map(([id, title, ...texts]) =>
     `<section class="privacy-topic" id="${id}" aria-labelledby="${id}-title">
       ${topicHeading(id, title)}
@@ -112,7 +110,7 @@ export function renderPrivacyArticle(slug, lang, standalone = false) {
   return `<article class="privacy-document" id="privacy" aria-labelledby="privacy-product privacy-title">
     <div class="privacy-intro" id="policy">
       <p class="privacy-product"><strong id="privacy-product">${name}</strong><span>${scope}</span></p>
-      <${titleTag} class="privacy-title" id="privacy-title">${l.title}</${titleTag}>
+      <h2 class="privacy-title" id="privacy-title">${l.title}</h2>
       <p class="privacy-date">${l.date} <time datetime="${effectiveDate}">${l.formattedDate}</time></p>
       <p class="privacy-summary">${summary}</p>
     </div>
