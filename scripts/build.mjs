@@ -73,7 +73,7 @@ function footer(ctx) {
   return `<footer><div class="wrap foot">
     <a class="brand" href="${ctx.localeRoot}" aria-label="${ctx.copy.home}">Jeonster<span>.</span></a>
     <div class="foot-policies">${Object.entries(privacyPolicies).map(([slug, policy]) =>
-      `<a href="${ctx.localeRoot}projects/${slug}/privacy/">${policy.name} ${ctx.copy.policy}</a>`
+      `<a href="${ctx.localeRoot}projects/${slug}/#privacy">${policy.name} ${ctx.copy.policy}</a>`
     ).join('')}</div>
     <a href="#top">${ctx.copy.top}</a>
   </div></footer>`;
@@ -222,14 +222,5 @@ for (const lang of Object.keys(locales)) {
     const detailCtx = context(lang, `projects/${project.slug}/`);
     const title = `${project.name} · ${ctx.copy.name}`;
     await savePage(detailCtx.path, page(detailCtx, title, project.summary, detail(detailCtx, project)));
-  }
-  for (const [slug, policy] of Object.entries(privacyPolicies)) {
-    const policyCtx = context(lang, `projects/${slug}/privacy/`);
-    const title = `${policy.name} · ${ctx.copy.policy}`;
-    const body = `<div class="wrap policy-landing">
-      <a class="back" href="${ctx.localeRoot}projects/${slug}/">${ctx.copy.backToApp(policy.name)}</a>
-      ${renderPrivacyArticle(slug, lang, true)}
-    </div>`;
-    await savePage(policyCtx.path, page(policyCtx, title, policy[lang].summary, body));
   }
 }

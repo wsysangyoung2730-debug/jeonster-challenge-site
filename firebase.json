@@ -3,6 +3,11 @@
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "redirects": [
+      {
+        "regex": "^/((en/)?projects/(jeonster|jeonster-counter))/privacy(/(index\\.html)?)?$",
+        "destination": "/:1/#privacy",
+        "type": 301
+      },
       { "source": "/index.html", "destination": "/", "type": 301 },
       {
         "regex": "^/([A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*)/index\\.html$",
