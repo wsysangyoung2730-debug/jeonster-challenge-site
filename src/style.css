@@ -194,3 +194,51 @@ html:lang(en) .hero h1 { font-family: Georgia, serif; font-weight: 700; }
 .video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; }
 .video-dialog .video-external { margin-top: .2rem; color: #e8d8c8; }
 .video-dialog .video-external:hover { color: #ffbc8d; }
+
+.project-card { position: relative; }
+.card-actions {
+  display: flex;
+  gap: .3rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+.card-primary, .card-policy, .policy-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+.card-primary { gap: .45rem; font-size: .94rem; }
+.card-primary::after { content: ''; position: absolute; inset: 0; }
+.card-policy {
+  position: relative;
+  z-index: 1;
+  font-size: .9rem;
+  color: #873719;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.card-primary:focus-visible::after { border: 3px solid #007577; border-radius: 12px; }
+.policy-button {
+  padding: .55rem 1.05rem;
+  border: 1px solid #bda98e;
+  border-radius: .45rem;
+  background: #f5ebda;
+  color: var(--ink);
+}
+.policy-button:hover, .policy-button:focus-visible { border-color: var(--orange); color: var(--orange); }
+.foot-policies { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; }
+.foot .foot-policies a {
+  font-size: .9rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (max-width: 44rem) {
+  .foot { flex-wrap: wrap; padding-block: 1.4rem; gap: .5rem 1rem; }
+  .foot-policies { order: 1; width: 100%; }
+}

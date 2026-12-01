@@ -72,7 +72,7 @@ export const privacyPolicies = {
 
 const labels = {
   ko: {
-    title: '개인정보처리방침', back: '앱 소개', contents: '목차', skip: '본문으로 건너뛰기', language: '언어 선택',
+    title: '개인정보처리방침', contents: '목차',
     date: '시행일', formattedDate: '2026년 12월 2일',
     inquiry: ['inquiries', '이메일 문의와 이용자의 권리',
       '문의 메일을 보내면 담당자는 발신 이메일 주소, 문의 내용과 직접 첨부한 파일을 답변과 후속 조치에 사용합니다. 기기의 앱 데이터는 메일에 자동 첨부되지 않습니다.',
@@ -81,7 +81,7 @@ const labels = {
     contact: '개인정보 문의', owner: '개인정보 보호책임자', email: '이메일', change: '방침이 변경되면 이 페이지에 변경 내용과 시행일을 안내합니다.'
   },
   en: {
-    title: 'Privacy Policy', back: 'App overview', contents: 'Contents', skip: 'Skip to content', language: 'Choose language',
+    title: 'Privacy Policy', contents: 'Contents',
     date: 'Effective date', formattedDate: 'December 2, 2026',
     inquiry: ['inquiries', 'Email inquiries and your rights',
       'When you email us, the contact listed below uses your sender address, message and any files you attach to reply and follow up. App data on your device is not attached automatically.',
@@ -91,54 +91,45 @@ const labels = {
   }
 };
 
-export function renderPrivacyPolicy(slug, lang, css) {
+export function renderPrivacyArticle(slug, lang, standalone = false) {
   const { name, scope } = privacyPolicies[slug];
   const { summary, sections } = privacyPolicies[slug][lang];
   const l = labels[lang];
-  const sectionsWithInquiry = [...sections, l.inquiry];
-  const root = lang === 'en' ? '../../../../' : '../../../';
-  const path = 'projects/' + slug + '/privacy/index.html';
-  const urls = { ko: root + path, en: root + 'en/' + path };
-  const switcher = ['ko', 'en'].map(locale => {
-    const current = locale === lang ? ' aria-current="page"' : '';
-    return `<a lang="${locale}" hreflang="${locale}" data-lang-link${current} href="${urls[locale]}">${locale === 'ko' ? '한국어' : 'English'}</a>`;
-  }).join('');
-  const link = ([id, title]) => `<li><a href="#${id}">${title}</a></li>`;
-  const section = ([id, title, ...paragraphs]) => `<section id="${id}" aria-labelledby="${id}-title">
-    <h2 id="${id}-title">${title}</h2>${paragraphs.map(text => `<p>${text}</p>`).join('')}
-  </section>`;
-  return `<!doctype html>
-<html lang="${lang}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${name} · ${l.title}</title><meta name="description" content="${summary}">
-<link rel="icon" href="${root}assets/favicon.png"><link rel="alternate" hreflang="ko" href="${urls.ko}"><link rel="alternate" hreflang="en" href="${urls.en}">
-<style>${css}</style></head>
-<body><a class="skip" href="#policy">${l.skip}</a>
-<div class="topbar"><div class="bar-inner">
-  <a class="return" href="../index.html"><span aria-hidden="true">‹</span> ${l.back}</a>
-  <nav class="languages" aria-label="${l.language}">${switcher}</nav>
-</div></div>
-<main id="policy">
-  <header><p class="product">${name} <span>· ${scope}</span></p>
-    <h1>${l.title}</h1>
-    <p class="date">${l.date} <time datetime="${effectiveDate}">${l.formattedDate}</time></p>
-  </header>
-  <p class="summary">${summary}</p>
-  <details class="contents"><summary>${l.contents}</summary>
-    <ol>${sectionsWithInquiry.map(link).join('')}${link(['contact', l.contact])}</ol>
-  </details>
-  ${sectionsWithInquiry.map(section).join('')}
-  <section id="contact" aria-labelledby="contact-title"><h2 id="contact-title">${l.contact}</h2>
-    <dl><dt>${l.owner}</dt><dd>${lang === 'en' ? 'Sangyoung Woo (우상영)' : privacyContact.name}</dd>
-        <dt>${l.email}</dt><dd><a href="mailto:${privacyContact.email}">${privacyContact.email}</a></dd></dl>
-    <p class="notice">${l.change}</p>
-  </section>
-</main>
-<script>
-  function syncLanguageLinks() {
-    for (const link of document.querySelectorAll('[data-lang-link]')) link.hash = location.hash;
-  }
-  syncLanguageLinks();
-  window.addEventListener('hashchange', syncLanguageLinks);
-</script></body></html>\n`;
+  const topics = [...sections, l.inquiry];
+  const titleTag = standalone ? 'h1' : 'h2';
+  const topicTag = standalone ? 'h2' : 'h3';
+  const ownerName = lang === 'en' ? `Sangyoung Woo (${privacyContact.name})` : privacyContact.name;
+  const toc = [...topics, ['contact', l.contact]]
+    .map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('');
+  const topicHeading = (id, title) =>
+    `<${topicTag} class="privacy-topic-title" id="${id}-title">${title}</${topicTag}>`;
+  const paragraphs = topics.map(([id, title, ...texts]) =>
+    `<section class="privacy-topic" id="${id}" aria-labelledby="${id}-title">
+      ${topicHeading(id, title)}
+      ${texts.map(text => `<p>${text}</p>`).join('')}
+    </section>`).join('');
+
+  return `<article class="privacy-document" id="privacy" aria-labelledby="privacy-product privacy-title">
+    <div class="privacy-intro" id="policy">
+      <p class="privacy-product"><strong id="privacy-product">${name}</strong><span>${scope}</span></p>
+      <${titleTag} class="privacy-title" id="privacy-title">${l.title}</${titleTag}>
+      <p class="privacy-date">${l.date} <time datetime="${effectiveDate}">${l.formattedDate}</time></p>
+      <p class="privacy-summary">${summary}</p>
+    </div>
+    <div class="privacy-layout">
+      <nav class="privacy-index" aria-label="${l.contents}">
+        <div class="privacy-index-wide"><p>${l.contents}</p><ul>${toc}</ul></div>
+        <details class="privacy-index-compact"><summary>${l.contents}</summary><ul>${toc}</ul></details>
+      </nav>
+      <div class="privacy-body">
+        ${paragraphs}
+        <section class="privacy-topic privacy-contact" id="contact" aria-labelledby="contact-title">
+          ${topicHeading('contact', l.contact)}
+          <dl><dt>${l.owner}</dt><dd>${ownerName}</dd>
+            <dt>${l.email}</dt><dd><a href="mailto:${privacyContact.email}">${privacyContact.email}</a></dd></dl>
+          <p class="privacy-notice">${l.change}</p>
+        </section>
+      </div>
+    </div>
+  </article>`;
 }
