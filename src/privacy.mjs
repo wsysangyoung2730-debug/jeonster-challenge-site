@@ -1,48 +1,49 @@
 export const privacyContact = { name: '우상영', email: 'sangyoung2730@naver.com' };
-export const effectiveDate = '2026-12-02';
 
 export const privacyPolicies = {
   jeonster: {
     name: 'Jeonster',
     scope: 'iPhone · Apple Watch',
+    effectiveDate: '2026-12-10',
     ko: {
-      summary: 'Jeonster는 Apple Watch에서 측정한 손목 움직임을 페어링된 iPhone에서 분석합니다. 프로필, 모션 데이터, 운동 권한 정보와 연습 결과는 개발자 서버로 전송하지 않습니다.',
+      summary: 'Jeonster는 Apple Watch에서 측정한 손목 움직임을 페어링된 iPhone에서 분석합니다. 프로필, 모션 데이터와 연습 결과는 개발자 서버로 전송하지 않습니다.',
       sections: [
         ['profile', '프로필과 착용 설정',
           '닉네임, 선택한 성별, 워치 착용 손목과 첫 사용 안내 완료 여부를 iPhone에 저장합니다. 이 정보는 프로필 표시와 연습 설정에 사용합니다. 회원가입은 필요하지 않으며 프로필은 앱 설정에서 수정할 수 있습니다.'],
-        ['motion', '모션 데이터와 운동 권한',
+        ['motion', '모션 데이터와 동작 및 피트니스 권한',
           '연습 중 Apple Watch는 Core Motion으로 가속도, 회전 속도, 기기의 자세와 측정 시각을 읽습니다. 페어링된 iPhone은 이 값으로 뒤집기를 감지하고 세기·빠르기·기울기에 대한 피드백을 만듭니다. 진행 상태와 피드백은 두 기기 사이에서 공유됩니다.',
-          '워치 화면이 어두워져도 측정을 이어가기 위해 HealthKit 운동 세션을 사용하고 운동 항목의 읽기·쓰기 권한을 요청합니다. 기존 운동 기록, 심박수, 위치는 점수 계산에 사용하지 않습니다.'],
+          '1.1.1 버전에서는 손목 움직임을 측정하기 위해 Apple Watch에서 동작 및 피트니스 권한을 요청합니다. HealthKit을 사용하지 않으며 건강 앱의 운동 기록이나 심박수를 읽거나 저장하지 않습니다. 워치 앱이 백그라운드로 전환되면 측정을 멈춥니다.'],
         ['records', '기록 보관과 삭제',
           '기록 기능을 제공하는 버전은 날짜와 시각, 시도 횟수, 점수, 소요 시간, 피드백 분포를 iPhone의 앱 저장 공간에 보관합니다. 게임 기록에는 착용 손목과 시도별 판정, 판정에 사용한 일부 동작 수치도 포함됩니다.',
           'iPhone에서 ‘앱 삭제’를 선택하면 해당 기기의 앱 데이터와 기록이 삭제됩니다. ‘앱 정리하기’는 데이터를 보존합니다. 워치 앱은 Apple Watch에서 삭제할 수 있습니다. 기존 기기 백업은 사용 중인 백업 설정에서 별도로 관리합니다.'],
         ['permissions', '측정 중단과 권한 변경',
-          '연습을 종료하면 해당 세션의 동작 측정을 중단합니다. 이후 접근을 제한하려면 기기의 개인정보 보호 설정에서 동작 및 피트니스 권한을, 건강 앱의 앱별 접근 설정에서 운동 권한을 해제할 수 있습니다. 권한을 끄면 측정 기능이 제한될 수 있습니다.'],
+          '연습을 종료하면 해당 세션의 동작 측정을 중단합니다. 동작 및 피트니스 권한은 기기의 개인정보 보호 설정에서 변경할 수 있습니다. 이 권한을 끄면 손목 움직임을 측정할 수 없습니다.'],
         ['sharing', '외부 제공과 추적',
-          'Jeonster는 개발자가 운영하는 계정·기록 서버, 광고 SDK 또는 제3자 이용 분석 SDK를 사용하지 않습니다. 모션·운동 정보를 광고, 마케팅, 이용자 추적에 사용하지 않으며 프로필과 세션 기록을 광고·분석 업체에 제공하지 않습니다.']
+          'Jeonster는 개발자가 운영하는 계정·기록 서버, 광고 SDK 또는 제3자 이용 분석 SDK를 사용하지 않습니다. 모션 데이터를 광고, 마케팅, 이용자 추적에 사용하지 않으며 프로필과 세션 기록을 광고·분석 업체에 제공하지 않습니다.']
       ]
     },
     en: {
-      summary: 'Jeonster measures wrist movement on Apple Watch and analyzes it on the paired iPhone. Your profile, motion data, workout permission information and practice results are not sent to a developer server.',
+      summary: 'Jeonster measures wrist movement on Apple Watch and analyzes it on the paired iPhone. Your profile, motion data and practice results are not sent to a developer server.',
       sections: [
         ['profile', 'Profile and watch settings',
           'Your iPhone stores your nickname, selected gender, the wrist on which you wear your watch, and whether you have completed the introduction. The app uses these for your profile and practice settings. No account is required. You can edit your profile in the app’s settings.'],
-        ['motion', 'Motion data and workout access',
+        ['motion', 'Motion data and Motion & Fitness access',
           'During practice, Apple Watch uses Core Motion to read acceleration, rotation rate, device orientation and sample times. The paired iPhone uses these readings to detect a flip and give feedback on force, speed and tilt. The two devices exchange session status and feedback.',
-          'To continue measuring when the watch screen dims, the app uses a HealthKit workout session and requests permission to read and write workouts. It does not use past workouts, heart rate or location to calculate your score.'],
+          'Version 1.1.1 requests Motion & Fitness access on Apple Watch to measure wrist movement. It does not use HealthKit or read or write workouts or heart rate data in the Health app. Measurement stops when the watch app moves to the background.'],
         ['records', 'Stored records and deletion',
           'Versions that support session history store dates, times, attempts, scores, duration and feedback summaries in the app’s storage on your iPhone. Game records also include your watch wrist, the result of each attempt and certain motion values used to assess it.',
           'Choose Delete App on the iPhone to remove the app’s local data and records from that device. Offload App keeps the data. You can remove the watch app on Apple Watch. Manage existing device backups separately in your backup settings.'],
         ['permissions', 'Stopping measurement and changing permissions',
-          'End practice to stop measuring the current session. To restrict future access, turn off Motion & Fitness access in your device’s privacy settings or change workout access for Jeonster in the Health app. Some measurement features may be unavailable when access is turned off.'],
+          'End practice to stop measuring the current session. You can change Motion & Fitness access in your device’s privacy settings. Turning it off prevents the app from measuring wrist movement.'],
         ['sharing', 'Sharing and tracking',
-          'Jeonster uses no developer-operated account or session server, advertising SDK or third-party usage analytics SDK. It does not use motion or workout information for advertising, marketing or tracking, and does not provide your profile or session records to advertisers or analytics providers.']
+          'Jeonster uses no developer-operated account or session server, advertising SDK or third-party usage analytics SDK. It does not use motion data for advertising, marketing or tracking, and does not provide your profile or session records to advertisers or analytics providers.']
       ]
     }
   },
   'jeonster-counter': {
     name: 'JeonsterCounter',
     scope: 'Mac',
+    effectiveDate: '2026-12-02',
     ko: {
       summary: 'JeonsterCounter는 팀명, 라운드, 점수와 시간을 Mac 안에서 처리합니다. 개발자는 행사 진행 정보를 수집하거나 서버에 저장하지 않습니다.',
       sections: [
@@ -73,7 +74,7 @@ export const privacyPolicies = {
 const labels = {
   ko: {
     title: '개인정보처리방침', contents: '목차',
-    date: '시행일', formattedDate: '2026년 12월 2일',
+    date: '시행일',
     inquiry: ['inquiries', '이메일 문의와 이용자의 권리',
       '문의 메일을 보내면 담당자는 발신 이메일 주소, 문의 내용과 직접 첨부한 파일을 답변과 후속 조치에 사용합니다. 기기의 앱 데이터는 메일에 자동 첨부되지 않습니다.',
       '문의와 후속 조치가 끝나면 불필요해진 메일과 첨부파일을 삭제합니다. 법령상 보관 의무가 있는 정보만 해당 기간 동안 보관한 뒤 삭제합니다.',
@@ -82,7 +83,7 @@ const labels = {
   },
   en: {
     title: 'Privacy Policy', contents: 'Contents',
-    date: 'Effective date', formattedDate: 'December 2, 2026',
+    date: 'Effective date',
     inquiry: ['inquiries', 'Email inquiries and your rights',
       'When you email us, the contact listed below uses your sender address, message and any files you attach to reply and follow up. App data on your device is not attached automatically.',
       'When the inquiry and follow-up are complete, messages and attachments that are no longer needed are deleted. If the law requires retention, only the relevant information is kept for the required period and then deleted.',
@@ -92,7 +93,9 @@ const labels = {
 };
 
 export function renderPrivacyArticle(slug, lang) {
-  const { name, scope } = privacyPolicies[slug];
+  const { name, scope, effectiveDate } = privacyPolicies[slug];
+  const formattedDate = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' })
+    .format(new Date(effectiveDate));
   const { summary, sections } = privacyPolicies[slug][lang];
   const l = labels[lang];
   const topics = [...sections, l.inquiry];
@@ -111,7 +114,7 @@ export function renderPrivacyArticle(slug, lang) {
     <div class="privacy-intro" id="policy">
       <p class="privacy-product"><strong id="privacy-product">${name}</strong><span>${scope}</span></p>
       <h2 class="privacy-title" id="privacy-title">${l.title}</h2>
-      <p class="privacy-date">${l.date} <time datetime="${effectiveDate}">${l.formattedDate}</time></p>
+      <p class="privacy-date">${l.date} <time datetime="${effectiveDate}">${formattedDate}</time></p>
       <p class="privacy-summary">${summary}</p>
     </div>
     <div class="privacy-layout">
