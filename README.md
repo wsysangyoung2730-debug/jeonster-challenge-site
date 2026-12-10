@@ -2,6 +2,7 @@
 
 Apple Watch에서 전을 뒤집는 손목 움직임을 읽는 Jeonster, 데이터를 수집하고 편집하는 JeonsterLab, 현장에서 대회를 진행하는 JeonsterCounter를 소개합니다. 홈에서 전 뒤집기 실험과 팀원들의 개발 기록을 살펴볼 수 있습니다.
 
+
 ## 실행하기
 
 Node.js 18 이상에서 `npm run build`를 실행하면 `dist/`에 정적 페이지가 생성됩니다. `npm run preview`를 실행한 뒤 http://localhost:4173 에서 확인할 수 있습니다. 한국어는 `/`, 영어는 `/en/`에서 시작합니다. 상단의 언어 선택으로 현재 페이지의 다른 언어 버전을 열 수 있습니다.
