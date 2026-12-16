@@ -6,6 +6,7 @@ Apple Watch에서 전을 뒤집는 손목 움직임을 읽는 Jeonster, 데이�
 
 Node.js 18 이상에서 `npm run build`를 실행하면 `dist/`에 정적 페이지가 생성됩니다. `npm run preview`를 실행한 뒤 http://localhost:4173 에서 확인할 수 있습니다. 한국어는 `/`, 영어는 `/en/`에서 시작합니다. 상단의 언어 선택으로 현재 페이지의 다른 언어 버전을 열 수 있습니다.
 
+
 ## 콘텐츠 관리
 
 - `src/content.mjs`와 `src/content.en.mjs`에서 각 언어의 개발 기록과 프로젝트 소개를 수정합니다.
