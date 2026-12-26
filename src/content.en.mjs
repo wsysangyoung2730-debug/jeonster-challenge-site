@@ -36,9 +36,9 @@ export const projects = [
     kind: 'Jeon-flipping practice',
     device: 'iPhone · Apple Watch',
     summary: 'Get feedback on your wrist snap before you try the next flip.',
-    intro: 'Practice flipping a jeon with a pan in hand. Apple Watch reads your wrist movement, and iPhone shows how forcefully and quickly you moved and how far you tilted your wrist.',
-    cover: 'jeonster-app.webp',
-    alt: 'Jeonster’s jeon-flipping practice screen',
+    intro: 'In practice mode, Apple Watch reads the force, speed, and tilt of your wrist, and iPhone gives feedback. In game mode, raise or lower your arm after a flip to record a success or a miss.',
+    cover: 'jeonster-snap.webp',
+    alt: 'Jeonster on iPhone giving feedback to flick the wrist more firmly',
     sections: [
       ['Set your starting position', 'With your watch on, hold the pan and keep your wrist still for a moment. The app uses this position as a reference for the movements that follow.'],
       ['Try a flip without a spatula', 'The watch sends motion readings to iPhone, where a Core ML model identifies flips in the continuous stream of data.'],
@@ -53,7 +53,7 @@ export const projects = [
     kind: 'Motion recording and editing',
     device: 'Apple Watch · iPhone · Mac',
     summary: 'Pick out a single flip from a wrist-motion recording and turn it into training data.',
-    intro: 'How do you pick out one flip from a recording of several in a row? We built JeonsterLab to collect and edit training data for Jeonster.',
+    intro: 'Available on the App Store as WatchMotion Editor. Record on Apple Watch, review sessions on iPhone, and use the Mac editor to pick out individual flips for training.',
     cover: 'lab-editor.webp',
     alt: 'WatchMotion Editor on Mac showing a selected segment of a motion recording',
     sections: [
