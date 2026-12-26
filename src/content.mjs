@@ -7,11 +7,11 @@ export const chapters = [
   {title:'더 많은 손목을 만나기 위해 연 대회',body:'팀원들의 뒤집기만으로는 다양한 손목 움직임을 담기 어려웠습니다. 더 많은 사람의 동작을 기록하려고 전 뒤집기 대회를 열었습니다. 현장에서는 관객도 남은 시간과 현재 카운트를 볼 수 있어야 했습니다.',extra:'그래서 JeonsterCounter를 만들었습니다. 진행자는 Mac에서 타이머와 횟수를 조정하고 관객은 전광판을 봅니다. 대회에서 수집한 동작을 학습에 반영하고, 손목을 읽어 다음 시도에 피드백을 주는 Jeonster를 완성했습니다.',link:['대회에서 사용한 전광판','projects/jeonster-counter/']}
 ];
 export const projects = [
- {slug:'jeonster',name:'Jeonster',kind:'전 뒤집기 연습',device:'iPhone · Apple Watch',summary:'손목 스냅을 읽고, 다음 뒤집기를 위한 피드백을 건넵니다.',intro:'팬을 쥔 손목에서 시작하는 전 뒤집기 연습. 워치가 움직임을 읽고, iPhone이 방금 시도한 동작의 세기·빠르기·기울기를 알려줍니다.',cover:'jeonster-app.webp',alt:'전스터의 전 뒤집기 연습 화면',sections:[
+ {slug:'jeonster',name:'Jeonster',kind:'전 뒤집기 연습',device:'iPhone · Apple Watch',summary:'손목 스냅을 읽고, 다음 뒤집기를 위한 피드백을 건넵니다.',intro:'연습 모드에서는 워치를 찬 손목의 힘과 속도, 기울기를 읽고 iPhone으로 피드백을 받습니다. 게임 모드에서는 한 번 뒤집을 때마다 팔을 세우거나 눕혀 성공과 실패를 기록합니다.',cover:'jeonster-snap.webp',alt:'전스터 iPhone 앱에서 손목 스냅을 더 세게 하라는 피드백을 보여주는 화면',sections:[
  ['손목의 기준 자세를 정합니다.','워치를 착용하고 팬을 든 채 잠시 손목을 고정합니다. 앱은 이때의 자세를 이후 동작을 살펴볼 기준으로 삼습니다.'],
  ['뒤집개 없이 전을 뒤집어 봅니다.','Watch가 읽은 움직임을 iPhone으로 보내면 Core ML 모델이 연속된 신호에서 뒤집기 동작을 찾습니다.'],
  ['다음 시도에 바꿀 한 가지를 봅니다.','방금 쓴 힘과 손목의 회전, 기울기를 피드백으로 확인하고 다시 시도합니다. 앱이 평가하는 대상은 사용자의 손목 동작입니다.']], next:'jeonster-lab',nextText:'이 동작을 학습시킨 데이터는 어떻게 만들었을까요?'},
- {slug:'jeonster-lab',name:'JeonsterLab',kind:'모션 데이터 수집과 편집',device:'Apple Watch · iPhone · Mac',summary:'긴 손목 녹화에서 뒤집기 한 번을 골라 학습 데이터로 만듭니다.',intro:'여러 번 연속해서 전을 뒤집은 녹화에서 한 번의 뒤집기만 골라내려면 어떻게 해야 할까요? 본앱에 필요한 학습 데이터를 모으고 편집하려고 만든 도구입니다.',cover:'lab-editor.webp',alt:'WatchMotion Editor에서 동작의 구간을 선택하는 Mac 화면',sections:[
+ {slug:'jeonster-lab',name:'JeonsterLab',kind:'모션 데이터 수집과 편집',device:'Apple Watch · iPhone · Mac',summary:'긴 손목 녹화에서 뒤집기 한 번을 골라 학습 데이터로 만듭니다.',intro:'App Store에서는 WatchMotion Editor라는 이름으로 만날 수 있습니다. Apple Watch로 손목 움직임을 기록하고, iPhone에서 세션을 확인한 뒤 Mac에서 뒤집기 구간을 골라 학습 데이터로 편집합니다.',cover:'lab-editor.webp',alt:'WatchMotion Editor에서 동작의 구간을 선택하는 Mac 화면',sections:[
  ['Watch에서 기록하고 iPhone에 모읍니다.','한 녹화에 여러 차례 뒤집기를 담습니다. iPhone에서 녹화 요약을 확인하고 편집할 기록을 Mac으로 전송합니다.'],
  ['Mac에서 한 번의 스냅을 고릅니다.','그래프를 보며 새로운 스냅 이벤트를 만들거나 기존 이벤트의 시작과 끝을 조절합니다. 동작에 라벨을 붙인 뒤 CSV로 내보내 모델 학습에 사용했습니다.'],
  ['Motion Detector로 모델을 시험합니다.','JeonsterLab Motion Detector는 워치가 실시간 센서 변화를 읽는지, 학습한 모델이 실제 기기에서 동작하는지 확인하기 위해 별도로 만든 실험 앱입니다.']],next:'jeonster-counter',nextText:'더 다양한 사람의 움직임은 어디에서 모았을까요?',external:['WatchMotion Editor 공식 사이트','https://watch-motion-editor-site.vercel.app/ko']},

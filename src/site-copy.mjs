@@ -11,13 +11,14 @@ export const siteCopy = {
     team: '팀 소개',
     language: '언어 선택',
     top: '맨 위로',
-    heroTitle: ['전을 뒤집는', '손목의 비밀.'],
-    heroIntro: ['프라이팬을 쥔 손목에서 무엇을 읽을 수 있을까요?', 'Apple Watch로 전 뒤집기를 탐구한 전스터 팀의 기록입니다.'],
-    heroAlt: 'Apple Watch를 찬 손이 프라이팬으로 부추전을 뒤집는 일러스트',
-    explore: '프로젝트 둘러보기',
+    heroTitle: ['손목으로', '뒤집다.'],
+    heroIntro: ['뒤집개 없이 전을 뒤집는 순간, 손목은 어떻게 움직일까요?', 'Apple Watch와 프라이팬을 들고 그 답을 찾아봤습니다.'],
+    heroAlt: '워치를 찬 손이 쥔 팬 위로 노릇한 부추전이 떠오른 모습',
+    replay: '다시 뒤집기', store: 'App Store에서 보기',
+    explore: '앱 둘러보기',
     read: '개발기 읽기',
-    projectHeading: '세 개의 프로젝트',
-    projectIntro: ['연습하는 사람, 데이터를 만드는 사람,', '대회를 진행하는 사람을 위해 만들었습니다.'],
+    projectHeading: '전스터의 앱',
+    projectIntro: ['연습실에서 시작해 대회장까지.', '한 번의 뒤집기에서 세 개의 앱이 나왔습니다.'],
     view: '프로젝트 보기',
     question: ['손목을 읽으면,', '전을 더 잘 뒤집을 수 있을까?'],
     questionIntro: '팬을 쥔 손목은 전이 뒤집히는 순간 어떻게 움직일까요? 움직임을 센서 데이터로 읽어 주는 Core Motion으로 그 순간을 살펴봤습니다.',
@@ -37,7 +38,9 @@ export const siteCopy = {
     allProjects: '모든 프로젝트',
     policy: '개인정보처리방침',
     steps: '사용 과정',
-    practiceScreens: '연습 화면 디자인',
+    practiceScreens: 'App Store 스크린샷',
+    gameAlt: '전스터 게임 모드의 성공·실패 자세 안내 화면',
+    labAlt: 'WatchMotion Editor iPhone 앱의 모션 기록 상세 화면',
     appScreens: '실제 앱 화면',
     members: [
       ['Donny', '모션 데이터 수집', '성공·실패 동작을 반복해 모델 학습과 테스트에 사용할 손목 기록을 모았습니다.'],
@@ -48,7 +51,7 @@ export const siteCopy = {
       ['Tom', 'Lab · 대회 카운터', 'Watch 녹화를 Mac에서 편집하는 도구와 현장에서 횟수를 보여주는 대회 카운터를 개발했습니다.']
     ],
     galleries: {
-      jeonster: ['연습 시작', '기준 자세 측정', '손목 스냅 피드백'],
+      jeonster: ['홈 · 연습과 게임 모드', '연습 모드 · 손목 스냅 피드백', '게임 모드 · 결과 기록 방법'],
       'jeonster-lab': ['Mac 편집기 · 예제 데이터', '스냅 구간 편집 · 예제 데이터'],
       'jeonster-counter': ['진행자용 컨트롤러', '관객용 전광판', '라운드 승리 화면']
     }
@@ -65,12 +68,13 @@ export const siteCopy = {
     team: 'Team',
     language: 'Choose a language',
     top: 'Back to top',
-    heroTitle: ['Flipping jeon', 'with a flick.'],
-    heroIntro: ['What can a wrist tell us about flipping a Korean pancake?', 'We picked up a pan and used Apple Watch to find out.'],
-    heroAlt: 'Illustration of a hand wearing an Apple Watch and flipping a chive pancake in a frying pan',
-    explore: 'Explore projects',
+    heroTitle: ['Flip with', 'a flick.'],
+    heroIntro: ['What happens at the wrist when you flip a Korean pancake?', 'We picked up a pan and an Apple Watch to find out.'],
+    heroAlt: 'A golden chive pancake in midair above a pan held by a watch-wearing hand',
+    replay: 'Flip again', store: 'View on the App Store',
+    explore: 'Explore the apps',
     read: 'Read the journal',
-    projectHeading: 'Three projects',
+    projectHeading: 'The apps',
     projectIntro: ['One app to practice a flip, one to label motion data,', 'and one to run a flipping contest.'],
     view: 'View project',
     question: ['Can reading your wrist', 'help you flip a jeon?'],
@@ -91,7 +95,9 @@ export const siteCopy = {
     allProjects: 'All projects',
     policy: 'Privacy Policy',
     steps: 'Using the app',
-    practiceScreens: 'Practice screen designs',
+    practiceScreens: 'App Store screenshots',
+    gameAlt: 'Jeonster’s game tutorial showing how to signal a successful or missed flip',
+    labAlt: 'A motion recording in WatchMotion Editor on iPhone',
     appScreens: 'App screenshots',
     members: [
       ['Donny', 'Motion data collection', 'Recorded successful and unsuccessful flips to train and test the model.'],
@@ -102,7 +108,7 @@ export const siteCopy = {
       ['Tom', 'Lab and contest counter', 'Built the Mac editor for watch recordings and the counter that showed the live score at the contest.']
     ],
     galleries: {
-      jeonster: ['Starting a practice session', 'Measuring the starting position', 'Feedback on a wrist snap'],
+      jeonster: ['Home · Practice and game modes', 'Practice · Wrist snap feedback', 'Game · Recording flip results'],
       'jeonster-lab': ['Mac editor with sample data', 'Adjusting a snap interval in a sample recording'],
       'jeonster-counter': ['Host controls', 'Scoreboard for the audience', 'Round winner screen']
     }
